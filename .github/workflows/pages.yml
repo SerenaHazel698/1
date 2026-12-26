@@ -1,0 +1,61 @@
+name: Deploy Pawboo to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify licensed font publication approval
+        env:
+          FONT_APPROVED: ${{ vars.PAWBOO_LICENSED_FONT_APPROVED }}
+        run: |
+          if [ "$FONT_APPROVED" != "true" ]; then
+            echo "::error::Deployment paused: 文道萌喵酱字体公开发布尚未确认授权。"
+            echo "::error::取得商业授权后，请在仓库 Settings → Secrets and variables → Actions → Variables 中设置 PAWBOO_LICENSED_FONT_APPROVED=true。"
+            exit 1
+          fi
+
+      - name: Build static site
+        run: |
+          mkdir -p _site/assets/fonts
+          cp index.html product.html styles.css product.css script.js product.js _site/
+          cp -R assets/. _site/assets/
+          cp .nojekyll _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

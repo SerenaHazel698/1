@@ -1,0 +1,21 @@
+# Private working material unrelated to the public website
+.codex-build/
+.codex-finalizer/
+.preview/
+.work/
+tmp/
+output/
+.*-work/
+*.pptx
+*.pdf
+
+# Local OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated deployment staging
+_site/
+
+# Local dependencies
+node_modules/
