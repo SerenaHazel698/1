@@ -38,8 +38,20 @@
 
 项目是纯静态站点，可使用 GitHub Pages。工作流位于 `.github/workflows/pages.yml`，推送到 `main` 或手动运行工作流后会构建并部署站点。
 
-工作流不需要额外变量或密钥。部署后的地址通常为：
+工作流不需要额外变量或密钥。当前公开地址：
 
 ```text
-https://<github-username>.github.io/<repository-name>/
+https://serenahazel698.github.io/1/
 ```
+
+仓库地址：`https://github.com/SerenaHazel698/1`
+
+更新网站内容后执行：
+
+```bash
+git add .
+git commit -m "更新网站内容"
+git push origin main
+```
+
+推送到 `main` 后，GitHub Actions 会自动重新构建并部署，通常等待 1–3 分钟生效。
