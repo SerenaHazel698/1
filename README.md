@@ -31,20 +31,14 @@
 ## 字体与授权
 
 - 英文：Comic Neue 400 / 700，SIL Open Font License；作为 Keanu 手写圆体风格的可用开源替代，用于全部英文、数字与英文标点。
-- 中文：文道萌喵酱。当前使用按本站文案生成的 WOFF2 子集；该字体在公开字体平台标注为非商用/需联系版权方获取商业授权。网站正式商业上线前，应向文道字库或授权代理取得相应授权。
+- 中文：站酷快乐体（ZCOOL KuaiLe），SIL Open Font License 1.1。当前使用按本站文案生成的 TTF 子集，可用于公开和商业项目。
 - 大标题：英文使用 700 字重；中文使用 700 字重并增加轻微同色描边，确保手写体在大字号下保持足够分量。
 
 ## GitHub Pages
 
 项目是纯静态站点，可使用 GitHub Pages。工作流位于 `.github/workflows/pages.yml`，推送到 `main` 或手动运行工作流后会构建并部署站点。
 
-公开部署前需要在 GitHub 仓库的 `Settings → Secrets and variables → Actions → Variables` 中设置：
-
-```text
-PAWBOO_LICENSED_FONT_APPROVED=true
-```
-
-只有在已取得文道萌喵酱相应发布/商业授权后才应设置该变量。未设置时工作流会主动停止，避免误公开字体文件。部署后的地址通常为：
+工作流不需要额外变量或密钥。部署后的地址通常为：
 
 ```text
 https://<github-username>.github.io/<repository-name>/

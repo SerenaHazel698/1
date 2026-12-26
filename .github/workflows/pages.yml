@@ -22,16 +22,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Verify licensed font publication approval
-        env:
-          FONT_APPROVED: ${{ vars.PAWBOO_LICENSED_FONT_APPROVED }}
-        run: |
-          if [ "$FONT_APPROVED" != "true" ]; then
-            echo "::error::Deployment paused: 文道萌喵酱字体公开发布尚未确认授权。"
-            echo "::error::取得商业授权后，请在仓库 Settings → Secrets and variables → Actions → Variables 中设置 PAWBOO_LICENSED_FONT_APPROVED=true。"
-            exit 1
-          fi
-
       - name: Build static site
         run: |
           mkdir -p _site/assets/fonts

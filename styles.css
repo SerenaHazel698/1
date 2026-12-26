@@ -15,8 +15,8 @@
 }
 
 @font-face {
-  font-family: "MengMiaoJiang";
-  src: url("assets/fonts/mengmiaojiang-subset.woff2") format("woff2");
+  font-family: "ZCOOL KuaiLe";
+  src: url("assets/fonts/zcool-kuaile-subset.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -39,9 +39,9 @@
   --line: rgba(23, 20, 15, 0.16);
   --page-pad: clamp(1.25rem, 4vw, 4.5rem);
   --display: "Comic Neue", "Arial Rounded MT Bold", sans-serif;
-  --round-cn: "Comic Neue", "MengMiaoJiang", "PingFang SC", sans-serif;
-  --editorial-cn: "Comic Neue", "MengMiaoJiang", "PingFang SC", sans-serif;
-  --body-cn: "Comic Neue", "MengMiaoJiang", "PingFang SC", sans-serif;
+  --round-cn: "Comic Neue", "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+  --editorial-cn: "Comic Neue", "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+  --body-cn: "Comic Neue", "ZCOOL KuaiLe", "PingFang SC", sans-serif;
 }
 
 *,
@@ -111,14 +111,14 @@ a {
 .cn-display {
   font-family: var(--round-cn);
   font-weight: 700;
-  -webkit-text-stroke: 0.018em currentColor;
+  -webkit-text-stroke: 0.008em currentColor;
   paint-order: stroke fill;
 }
 
 .editorial-cn {
   font-family: var(--editorial-cn);
   font-weight: 700;
-  -webkit-text-stroke: 0.018em currentColor;
+  -webkit-text-stroke: 0.008em currentColor;
   paint-order: stroke fill;
 }
 
@@ -428,7 +428,7 @@ a {
   font-family: var(--editorial-cn);
   font-size: clamp(2.6rem, 6.2vw, 5.9rem);
   font-weight: 700;
-  -webkit-text-stroke: 0.02em currentColor;
+  -webkit-text-stroke: 0.008em currentColor;
   letter-spacing: -0.035em;
   line-height: 1.13;
   paint-order: stroke fill;
